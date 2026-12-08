@@ -4,7 +4,7 @@ A `userChrome.css` theme that turns Firefox's minimize, maximize/restore, and cl
 
 ## What it changes
 
-- 16 px circles with 10 px gaps between them.
+- 13 px circles with 8 px gaps between them.
 - Classic macOS colors: red for close, yellow for minimize, and green for maximize/restore.
 - `×`, `−`, and `+` glyphs appear on hover.
 - Unfocused windows: the buttons turn gray.
