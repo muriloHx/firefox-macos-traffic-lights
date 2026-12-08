@@ -1,0 +1,88 @@
+/*
+ * Botões da janela no estilo macOS (traffic lights) - Firefox 140+ no Linux
+ *
+ * O Firefox desenha os próprios botões da barra de título no Linux, então
+ * eles podem ser estilizados via userChrome.css. Os botões continuam à
+ * direita, na ordem atual: minimizar, maximizar e fechar.
+ *
+ * Cores e medidas baseadas no tema WhiteSur (KDE): círculos de 16 px,
+ * 10 px de espaço entre eles, com o símbolo aparecendo ao passar o mouse.
+ */
+
+:root {
+  --mac-close-bg: #FF605C;
+  --mac-close-border: #cb4e43;
+  --mac-min-bg: #FFBD44;
+  --mac-min-border: #caa124;
+  --mac-max-bg: #00CA4E;
+  --mac-max-border: #20a932;
+  --mac-inactive-bg: #cecece;
+  --mac-inactive-border: #bababa;
+
+  --mac-glyph-close: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.9 4.9l6.2 6.2M11.1 4.9L4.9 11.1' fill='none' stroke='%23000000' stroke-opacity='0.55' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  --mac-glyph-min: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.9 8h6.2' fill='none' stroke='%23000000' stroke-opacity='0.55' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  --mac-glyph-max: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.9 8h6.2M8 4.9v6.2' fill='none' stroke='%23000000' stroke-opacity='0.55' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+/* Tamanho dos botões e espaço entre eles. O Firefox 140+ usa estas
+ * variáveis para dimensionar e espaçar os botões da barra de título. */
+.titlebar-buttonbox {
+  --titlebar-button-size: 16px;
+  --titlebar-button-spacing: 5px;
+  --titlebar-button-end-spacing: 10px;
+}
+
+/* O ícone de cada botão vira o círculo colorido. */
+.titlebar-buttonbox .titlebar-button > .toolbarbutton-icon {
+  box-sizing: border-box !important;
+  width: var(--titlebar-button-size) !important;
+  height: var(--titlebar-button-size) !important;
+  border: 1px solid transparent !important;
+  border-radius: 50% !important;
+  background-image: none !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  background-size: 16px 16px !important;
+  transition: background-color 0.12s ease, filter 0.12s ease !important;
+}
+
+/* Cores dos três botões. */
+.titlebar-buttonbox .titlebar-close > .toolbarbutton-icon {
+  background-color: var(--mac-close-bg) !important;
+  border-color: var(--mac-close-border) !important;
+}
+
+.titlebar-buttonbox .titlebar-min > .toolbarbutton-icon {
+  background-color: var(--mac-min-bg) !important;
+  border-color: var(--mac-min-border) !important;
+}
+
+.titlebar-buttonbox :is(.titlebar-max, .titlebar-restore) > .toolbarbutton-icon {
+  background-color: var(--mac-max-bg) !important;
+  border-color: var(--mac-max-border) !important;
+}
+
+/* Ao passar o mouse, o símbolo aparece apenas no botão sob o cursor. */
+.titlebar-buttonbox .titlebar-close:hover > .toolbarbutton-icon {
+  background-image: var(--mac-glyph-close) !important;
+}
+
+.titlebar-buttonbox .titlebar-min:hover > .toolbarbutton-icon {
+  background-image: var(--mac-glyph-min) !important;
+}
+
+.titlebar-buttonbox :is(.titlebar-max, .titlebar-restore):hover > .toolbarbutton-icon {
+  background-image: var(--mac-glyph-max) !important;
+}
+
+/* Leve feedback ao clicar. */
+.titlebar-buttonbox .titlebar-button:active > .toolbarbutton-icon {
+  filter: brightness(0.88) !important;
+}
+
+/* Janela sem foco: os botões ficam cinzas, como no macOS/WhiteSur. */
+.titlebar-buttonbox .titlebar-button:-moz-window-inactive > .toolbarbutton-icon {
+  background-color: var(--mac-inactive-bg) !important;
+  border-color: var(--mac-inactive-border) !important;
+  background-image: none !important;
+}
