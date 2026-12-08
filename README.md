@@ -47,7 +47,7 @@ The size and spacing are adjustable too:
 
 ```css
 .titlebar-buttonbox {
-  --titlebar-button-size: 16px;
+  --titlebar-button-size: 13px;
   --titlebar-button-spacing: 5px;
   --titlebar-button-end-spacing: 10px;
 }

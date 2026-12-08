@@ -5,8 +5,9 @@
  * eles podem ser estilizados via userChrome.css. Os botões continuam à
  * direita, na ordem atual: minimizar, maximizar e fechar.
  *
- * Cores e medidas baseadas no tema WhiteSur (KDE): círculos de 16 px,
- * 10 px de espaço entre eles, com o símbolo aparecendo ao passar o mouse.
+ * Cores no estilo macOS e medidas inspiradas no tema WhiteSur (KDE):
+ * círculos de 13 px, 8 px de espaço entre eles, com o símbolo aparecendo
+ * ao passar o mouse.
  */
 
 :root {
@@ -27,9 +28,9 @@
 /* Tamanho dos botões e espaço entre eles. O Firefox 140+ usa estas
  * variáveis para dimensionar e espaçar os botões da barra de título. */
 .titlebar-buttonbox {
-  --titlebar-button-size: 16px;
-  --titlebar-button-spacing: 5px;
-  --titlebar-button-end-spacing: 10px;
+  --titlebar-button-size: 13px !important;
+  --titlebar-button-spacing: 4px !important;
+  --titlebar-button-end-spacing: 8px !important;
 }
 
 /* O ícone de cada botão vira o círculo colorido. */
@@ -42,7 +43,7 @@
   background-image: none !important;
   background-position: center !important;
   background-repeat: no-repeat !important;
-  background-size: 16px 16px !important;
+  background-size: var(--titlebar-button-size) !important;
   transition: background-color 0.12s ease, filter 0.12s ease !important;
 }
 
